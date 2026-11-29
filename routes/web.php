@@ -25,6 +25,15 @@ Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware('auth')
     ->name('dashboard');
 
+// Protected ticket details and staff replies
+Route::middleware('auth')->group(function () {
+    Route::get('/tickets/{id}', [TicketController::class, 'show'])
+        ->name('tickets.show');
+
+    Route::post('/tickets/{id}/replies', [TicketController::class, 'storeReply'])
+        ->name('tickets.replies.store');
+});
+
 // Protected profile routes
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

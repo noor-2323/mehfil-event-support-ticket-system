@@ -15,4 +15,9 @@ class Ticket extends Model
         'event_type',
         'message',
     ];
+
+    public function replies()
+    {
+        return $this->hasMany(Reply::class);
+    }
 }

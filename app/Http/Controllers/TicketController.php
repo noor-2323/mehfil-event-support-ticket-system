@@ -66,4 +66,35 @@ class TicketController extends Controller
 
         return view('tickets.thank-you');
     }
+
+    /**
+     * Display a ticket with its replies.
+     */
+    public function show($id)
+    {
+        $ticket = Ticket::with(['replies' => function ($query) {
+            $query->orderBy('created_at', 'asc');
+        }])->findOrFail($id);
+
+        return view('tickets.show', compact('ticket'));
+    }
+
+    /**
+     * Store a staff reply for a ticket.
+     */
+    public function storeReply(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'body' => 'required|string|max:2000',
+        ]);
+
+        $ticket = Ticket::findOrFail($id);
+
+        $ticket->replies()->create([
+            'body' => $validated['body'],
+        ]);
+
+        return redirect()->route('tickets.show', $ticket->id)
+            ->with('success', 'Your reply has been added successfully.');
+    }
 }

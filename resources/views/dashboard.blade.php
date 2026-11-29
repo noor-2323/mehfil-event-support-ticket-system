@@ -28,7 +28,10 @@
                 <div class="overflow-x-auto">
                     <table class="min-w-full border border-gray-200">
                         <thead class="bg-gray-100">
-                            <tr>
+                            <tr> 
+                                <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">
+    Ticket ID
+</th>
                                 <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">
                                     Name
                                 </th>
@@ -47,6 +50,12 @@
                         <tbody class="divide-y divide-gray-200">
                             @forelse ($tickets as $ticket)
                                 <tr>
+                                    <td class="px-6 py-4 text-sm">
+    <a href="{{ route('tickets.show', $ticket->id) }}"
+       class="text-blue-600 hover:text-blue-800 underline font-semibold">
+        #{{ $ticket->id }}
+    </a>
+</td>
                                     <td class="px-6 py-4 text-sm text-gray-800">
                                         {{ $ticket->customer_name }}
                                     </td>
@@ -67,7 +76,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4" class="px-6 py-8 text-center text-gray-500">
+                                    <td colspan="5" class="px-6 py-8 text-center text-gray-500">
                                         No customer tickets found.
                                     </td>
                                 </tr>
