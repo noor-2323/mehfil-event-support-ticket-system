@@ -48,7 +48,20 @@ A Laravel 10 web application for collecting customer event inquiries and allowin
   - Event Type
   - Status
   - Date
+- Ticket IDs link to their respective detail pages.
 - Unauthenticated visitors are redirected to the login page.
+
+### 4. Ticket Details and Staff Replies
+
+- Protected ticket details page accessible only to authenticated staff.
+- Displays the original customer inquiry and customer information.
+- Displays conversation history with staff replies.
+- Replies are displayed in chronological order (oldest first).
+- Staff can submit replies to individual tickets.
+- Server-side validation ensures replies are required and limited to 2,000 characters.
+- Replies are associated with the correct ticket.
+- Reply timestamps are displayed.
+- Associated replies are automatically deleted when their ticket is deleted.
 
 ## Database
 
@@ -62,6 +75,14 @@ The `tickets` table stores:
 - Timestamps
 
 The `users` table stores staff authentication information.
+
+The `replies` table stores staff responses to customer tickets:
+
+- `ticket_id` (foreign key referencing `tickets.id`)
+- `body` (staff reply content)
+- Timestamps
+
+The `ticket_id` foreign key uses cascade on delete, so associated replies are automatically deleted when a ticket is deleted.
 
 ## Local Installation and Setup
 
@@ -164,7 +185,7 @@ The database seeder creates this development account:
 |---|---|---|
 | Task 1 | Customer ticket submission system | Completed |
 | Task 2 | Staff authentication and protected ticket dashboard | Completed |
-| Task 3 | Ticket details and staff replies | Upcoming |
+| Task 3 | Ticket details and staff replies | Completed |
 | Task 4 | Ticket status management and SLA | Upcoming |
 | Task 5 | Deployment and handover | Upcoming |
 
