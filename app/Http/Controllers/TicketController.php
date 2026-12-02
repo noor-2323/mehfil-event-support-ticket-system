@@ -78,6 +78,23 @@ class TicketController extends Controller
 
         return view('tickets.show', compact('ticket'));
     }
+    /**
+     * Update the status of a ticket.
+     */
+    public function updateStatus(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'status' => 'required|string|in:Open,In Progress,Closed',
+        ]);
+
+        $ticket = Ticket::findOrFail($id);
+
+        $ticket->status = $validated['status'];
+        $ticket->save();
+
+        return redirect()->route('tickets.show', $ticket->id)
+            ->with('success', 'Ticket status updated successfully.');
+    }
 
     /**
      * Store a staff reply for a ticket.

@@ -59,10 +59,70 @@
                         </p>
                     </div>
                 </div>
+                         </div>
+
+            {{-- Ticket Status Management --}}
+            <div class="bg-white shadow-sm sm:rounded-lg p-6 mb-6">
+
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                    Manage Ticket Status
+                </h3>
+
+                <form method="POST"
+                      action="{{ route('tickets.status.update', $ticket->id) }}">
+
+                    @csrf
+                    @method('PATCH')
+
+                    <div>
+                        <label for="status"
+                               class="block text-sm font-medium text-gray-700 mb-2">
+                            Ticket Status
+                        </label>
+
+                        <select
+                            id="status"
+                            name="status"
+                            required
+                            class="w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+
+                            <option value="Open"
+                                {{ $ticket->status === 'Open' ? 'selected' : '' }}>
+                                Open
+                            </option>
+
+                            <option value="In Progress"
+                                {{ $ticket->status === 'In Progress' ? 'selected' : '' }}>
+                                In Progress
+                            </option>
+
+                            <option value="Closed"
+                                {{ $ticket->status === 'Closed' ? 'selected' : '' }}>
+                                Closed
+                            </option>
+
+                        </select>
+
+                        @error('status')
+                            <p class="text-red-600 text-sm mt-2">
+                                {{ $message }}
+                            </p>
+                        @enderror
+                    </div>
+
+                    <div class="mt-4">
+                       <button type="submit"
+    class="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-6 rounded shadow">
+    Update Status
+</button>
+                    </div>
+
+                </form>
+
             </div>
 
             {{-- Staff Replies --}}
-            <div class="bg-white shadow-sm sm:rounded-lg p-6 mb-6">
+<div class="bg-white shadow-sm sm:rounded-lg p-6 mb-6">
 
                 <h3 class="text-lg font-semibold text-gray-800 mb-4">
                     Conversation History

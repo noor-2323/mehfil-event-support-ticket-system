@@ -10,6 +10,14 @@ class DashboardController extends Controller
     {
         $tickets = Ticket::latest()->take(10)->get();
 
-        return view('dashboard', compact('tickets'));
+        $openTicketsCount = Ticket::where('status', 'Open')->count();
+
+        $closedTicketsCount = Ticket::where('status', 'Closed')->count();
+
+        return view('dashboard', compact(
+            'tickets',
+            'openTicketsCount',
+            'closedTicketsCount'
+        ));
     }
 }

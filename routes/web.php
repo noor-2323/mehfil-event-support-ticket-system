@@ -25,10 +25,13 @@ Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware('auth')
     ->name('dashboard');
 
-// Protected ticket details and staff replies
+// Protected ticket details, status updates and staff replies
 Route::middleware('auth')->group(function () {
     Route::get('/tickets/{id}', [TicketController::class, 'show'])
         ->name('tickets.show');
+
+    Route::patch('/tickets/{id}/status', [TicketController::class, 'updateStatus'])
+        ->name('tickets.status.update');
 
     Route::post('/tickets/{id}/replies', [TicketController::class, 'storeReply'])
         ->name('tickets.replies.store');
