@@ -1,6 +1,6 @@
 ﻿# Mehfil Event Support Ticket System
 
-A Laravel 10 web application for collecting customer event inquiries and allowing authorized staff to manage and view customer support tickets.
+A Laravel 10 web application for collecting customer event inquiries and allowing authorized staff to manage, track, and respond to customer support tickets.
 
 ## Technologies Used
 
@@ -12,6 +12,7 @@ A Laravel 10 web application for collecting customer event inquiries and allowin
 - Tailwind CSS
 - Vite
 - Laravel Breeze Authentication
+- JavaScript
 
 ## Features
 
@@ -28,7 +29,7 @@ A Laravel 10 web application for collecting customer event inquiries and allowin
   - Other
 - Submission confirmation page.
 - Rate limiting: one submission per IP address per minute.
-- New tickets automatically receive the `new` status.
+- New tickets automatically receive the `Open` status.
 
 ### 2. Staff Authentication
 
@@ -38,17 +39,25 @@ A Laravel 10 web application for collecting customer event inquiries and allowin
 - Public staff registration disabled.
 - Secure session handling.
 - Staff logout functionality.
+- Protected staff routes accessible only to authenticated users.
 
 ### 3. Staff Dashboard
 
 - Protected dashboard accessible only to authenticated staff.
 - Displays the latest 10 customer tickets.
 - Ticket information displayed in a table:
+  - Ticket ID
   - Customer Name
   - Event Type
   - Status
   - Date
 - Ticket IDs link to their respective detail pages.
+- Dashboard displays the total number of Open tickets.
+- Dashboard displays the total number of Closed tickets.
+- Color-coded status badges:
+  - Open: Green
+  - In Progress: Blue
+  - Closed: Grey
 - Unauthenticated visitors are redirected to the login page.
 
 ### 4. Ticket Details and Staff Replies
@@ -63,6 +72,26 @@ A Laravel 10 web application for collecting customer event inquiries and allowin
 - Reply timestamps are displayed.
 - Associated replies are automatically deleted when their ticket is deleted.
 
+### 5. Ticket Status Management
+
+- Authorized staff can update ticket status from the ticket details page.
+- Status options:
+  - Open
+  - In Progress
+  - Closed
+- Status changes are submitted through a protected PATCH route.
+- Server-side validation allows only the three supported statuses.
+- Updated statuses are saved in the database.
+- Success message is displayed after a status update.
+
+### 6. SLA Tracking
+
+- Open tickets are monitored against a 24-hour response threshold.
+- Open tickets older than 24 hours are identified as overdue.
+- Overdue Open tickets are visually highlighted with a red left border on the staff dashboard.
+- In Progress and Closed tickets are not marked as overdue.
+- SLA status is calculated using the ticket creation timestamp and current time.
+
 ## Database
 
 The `tickets` table stores:
@@ -71,7 +100,7 @@ The `tickets` table stores:
 - `email`
 - `event_type`
 - `message`
-- `status` (defaults to `new`)
+- `status` (defaults to `Open`)
 - Timestamps
 
 The `users` table stores staff authentication information.
@@ -158,15 +187,15 @@ php artisan serve
 
 Open the application:
 
-Customer inquiry form:
+**Customer inquiry form:**
 
 http://127.0.0.1:8000/inquiry
 
-Staff login:
+**Staff login:**
 
 http://127.0.0.1:8000/login
 
-Staff dashboard:
+**Staff dashboard:**
 
 http://127.0.0.1:8000/dashboard
 
@@ -179,15 +208,25 @@ The database seeder creates this development account:
 
 **Security note:** These are demonstration credentials. Change the password before using the application in production.
 
+## Testing
+
+Run the Laravel automated test suite:
+
+```bash
+php artisan test
+```
+
+Latest verification:
+
+- 25 tests passed.
+- 61 assertions.
+- 0 failures.
+
 ## Project Progress
 
-| Task | Description | Status |
-|---|---|---|
-| Task 1 | Customer ticket submission system | Completed |
-| Task 2 | Staff authentication and protected ticket dashboard | Completed |
-| Task 3 | Ticket details and staff replies | Completed |
-| Task 4 | Ticket status management and SLA | Upcoming |
-| Task 5 | Deployment and handover | Upcoming |
+**Task 8 of 8 — Status Management and Simple SLA Tracking: Completed**
+
+The project includes customer ticket submission, staff authentication, ticket management, staff replies, status updates, dashboard tracking, and 24-hour SLA highlighting.
 
 ## Repository
 
