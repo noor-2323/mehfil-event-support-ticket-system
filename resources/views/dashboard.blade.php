@@ -71,8 +71,8 @@
 
                         <tbody class="divide-y divide-gray-200">
                             @forelse ($tickets as $ticket)
-                                <tr class="{{ $ticket->status === 'Open' && $ticket->created_at->lt(now()->subHours(24)) ? 'border-l-4 border-red-500' : '' }}">
-                                    <td class="px-6 py-4 text-sm">
+            <tr>
+                                    <td class="px-6 py-4 text-sm {{ $ticket->is_overdue ? 'border-l-4 border-red-500' : '' }}">
     <a href="{{ route('tickets.show', $ticket->id) }}"
        class="text-blue-600 hover:text-blue-800 underline font-semibold">
         #{{ $ticket->id }}
