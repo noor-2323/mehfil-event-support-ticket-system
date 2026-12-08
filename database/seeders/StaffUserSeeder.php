@@ -10,11 +10,20 @@ class StaffUserSeeder extends Seeder
 {
     public function run(): void
     {
+        $email = config('staff.email');
+        $password = config('staff.password');
+
+        if (empty($email) || empty($password)) {
+            throw new \RuntimeException(
+                'Staff user email and password must be configured.'
+            );
+        }
+
         User::updateOrCreate(
-            ['email' => 'staff@mehfil.com'],
+            ['email' => $email],
             [
-                'name' => 'Mehfil Staff',
-                'password' => Hash::make('Mehfil@123'),
+                'name' => config('staff.name', 'Mehfil Staff'),
+                'password' => Hash::make($password),
             ]
         );
     }

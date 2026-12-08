@@ -199,14 +199,17 @@ http://127.0.0.1:8000/login
 
 http://127.0.0.1:8000/dashboard
 
-## Development Staff Login
+## Staff Account Configuration
 
-The database seeder creates this development account:
+The initial staff account is created by `StaffUserSeeder` using environment variables.
 
-- **Email:** staff@mehfil.com
-- **Password:** Mehfil@123
+Configure the following values in your `.env` file before running database migrations and seeding:
 
-**Security note:** These are demonstration credentials. Change the password before using the application in production.
+```env
+STAFF_USER_NAME="Mehfil Staff"
+STAFF_USER_EMAIL=staff@mehfil.com
+STAFF_USER_PASSWORD=your-strong-password
+```
 
 ## Testing
 
