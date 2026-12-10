@@ -1,3 +1,16 @@
+# Stage 1: Build frontend assets
+FROM node:20-alpine AS frontend
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci
+
+COPY . .
+RUN npm run build
+
+
+# Stage 2: Build Laravel application
 FROM php:8.3-cli
 
 RUN apt-get update && apt-get install -y \
@@ -14,6 +27,9 @@ COPY . .
 
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
+# Copy compiled frontend assets
+COPY --from=frontend /app/public/build ./public/build
+
 RUN mkdir -p storage/framework/cache \
     storage/framework/sessions \
     storage/framework/views \
@@ -24,7 +40,9 @@ RUN mkdir -p storage/framework/cache \
 ENV APP_ENV=production
 ENV APP_DEBUG=false
 
-EXPOSE 10000
+EXPOSE 3000
 
-CMD php artisan optimize:clear && php artisan config:clear && php artisan config:cache && php artisan migrate --force --seed && php artisan serve --host=0.0.0.0 --port=${PORT:-10000}
-
+CMD php artisan config:clear && \
+    php artisan config:cache && \
+    php artisan migrate --force && \
+    php artisan serve --host=0.0.0.0 --port=${PORT:-3000}
